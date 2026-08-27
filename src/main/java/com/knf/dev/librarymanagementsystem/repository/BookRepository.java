@@ -9,6 +9,8 @@ import com.knf.dev.librarymanagementsystem.entity.Book;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
 
-	@Query("SELECT b FROM Book b WHERE b.name LIKE %?1%" + " OR b.isbn LIKE %?1%" + " OR b.serialName LIKE %?1%")
-	public List<Book> search(String keyword);
+	@Query("SELECT DISTINCT b FROM Book b WHERE lower(b.name) LIKE lower(concat('%', ?1, '%')) "
+			+ "OR lower(b.isbn) LIKE lower(concat('%', ?1, '%')) "
+			+ "OR lower(b.serialName) LIKE lower(concat('%', ?1, '%'))")
+	List<Book> search(String keyword);
 }

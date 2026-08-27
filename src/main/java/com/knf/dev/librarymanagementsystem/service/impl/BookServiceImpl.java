@@ -1,11 +1,8 @@
 package com.knf.dev.librarymanagementsystem.service.impl;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -66,28 +63,9 @@ public class BookServiceImpl implements BookService {
 	}
 
 	@Override
+	@Transactional(readOnly = true, propagation = Propagation.SUPPORTS)
 	public Page<Book> findPaginated(Pageable pageable) {
-		long startTime = System.currentTimeMillis(); // 开始计时
-
-		List<Book> allBooks = findAllBooks();
-		int pageSize = pageable.getPageSize();
-		int currentPage = pageable.getPageNumber();
-		int startItem = currentPage * pageSize;
-		List<Book> list;
-
-		if (allBooks.size() < startItem) {
-			list = Collections.emptyList();
-		} else {
-			int toIndex = Math.min(startItem + pageSize, allBooks.size());
-			list = allBooks.subList(startItem, toIndex);
-		}
-
-		var bookPage = new PageImpl<>(list, PageRequest.of(currentPage, pageSize), allBooks.size());
-
-		long endTime = System.currentTimeMillis(); // 结束计时
-		System.out.println("Optimized method execution time: " + (endTime - startTime) + "ms");
-
-		return bookPage;
+		return bookRepository.findAll(pageable);
 	}
 
 

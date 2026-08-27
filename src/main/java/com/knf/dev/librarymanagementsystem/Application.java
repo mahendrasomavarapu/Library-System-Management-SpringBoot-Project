@@ -37,29 +37,31 @@ public class Application {
 	@Bean
 	public CommandLineRunner initialCreate() {
 		return (args) -> {
+			if (userRepository.findByEmail("admin") != null) {
+				return;
+			}
 
-			var book = new Book("AP1287", "Spring in Action ", "CXEF12389", "Book description");
-			book.addAuthors(new Author("Matt", "dummy description"));
-			book.addCategories(new Category("Dummy categary"));
-			book.addPublishers(new Publisher("Dummy publisher"));
+			var book = new Book("AP1287", "Spring in Action", "CXEF12389", "Book description");
+			book.addAuthors(new Author("Matt", "Dummy description"));
+			book.addCategories(new Category("Software"));
+			book.addPublishers(new Publisher("Manning"));
 			bookService.createBook(book);
 
-			var book1 = new Book("BP567#R", "Spring Microservices", "KCXEF12389", "Description1");
+			var book1 = new Book("BP567R", "Spring Microservices", "KCXEF12389", "Description1");
 			book1.addAuthors(new Author("Maxwell", "Test description1"));
-			book1.addCategories(new Category("New category"));
-			book1.addPublishers(new Publisher("publisher2"));
+			book1.addCategories(new Category("Cloud"));
+			book1.addPublishers(new Publisher("Packt"));
 			bookService.createBook(book1);
 
-			var book2 = new Book("GH67F#", "Spring Boot", "UV#JH", "description2");
+			var book2 = new Book("GH67F", "Spring Boot", "UVJH", "description2");
 			book2.addAuthors(new Author("Josh Lang", "Test description2"));
-			book2.addCategories(new Category("Spring category"));
-			book2.addPublishers(new Publisher("publisher3"));
+			book2.addCategories(new Category("Spring"));
+			book2.addPublishers(new Publisher("O'Reilly"));
 			bookService.createBook(book2);
 
 			var user = new User("admin", "admin", "admin", passwordEncoder.encode("admin"),
 					Arrays.asList(new Role("ROLE_ADMIN")));
 			userRepository.save(user);
-
 		};
 	}
 }

@@ -35,10 +35,19 @@
 								<tbody>
 									<tr>
 										<td th:text="${book.isbn}"></td>
-										<td th:text="${book.categories[0].name}"></td>
+										<td>
+											<span th:each="c,stat : ${book.categories}" th:text="${stat.first} ? ${c.name} : ', ' + ${c.name}"></span>
+											<span th:if="${#sets.isEmpty(book.categories)}">—</span>
+										</td>
 										<td th:text="${book.name}"></td>
-										<td th:text="${book.authors[0].name}"></td>
-										<td th:text="${book.publishers[0].name}"></td>
+										<td>
+											<span th:each="a,stat : ${book.authors}" th:text="${stat.first} ? ${a.name} : ', ' + ${a.name}"></span>
+											<span th:if="${#sets.isEmpty(book.authors)}">—</span>
+										</td>
+										<td>
+											<span th:each="p,stat : ${book.publishers}" th:text="${stat.first} ? ${p.name} : ', ' + ${p.name}"></span>
+											<span th:if="${#sets.isEmpty(book.publishers)}">—</span>
+										</td>
 										<td th:text="${book.serialName}"></td>
 										<td th:text="${book.description}"></td>
 									</tr>

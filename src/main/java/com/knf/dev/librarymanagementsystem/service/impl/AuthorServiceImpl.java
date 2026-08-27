@@ -1,11 +1,8 @@
 package com.knf.dev.librarymanagementsystem.service.impl;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -59,19 +56,7 @@ public class AuthorServiceImpl implements AuthorService {
 	@Override
 	public Page<Author> findPaginated(Pageable pageable) {
 
-		var pageSize = pageable.getPageSize();
-		var currentPage = pageable.getPageNumber();
-		var startItem = currentPage * pageSize;
-		List<Author> list;
-
-		if (findAllAuthors().size() < startItem) {
-			list = Collections.emptyList();
-		} else {
-			var toIndex = Math.min(startItem + pageSize, findAllAuthors().size());
-			list = findAllAuthors().subList(startItem, toIndex);
-		}
-
-		return new PageImpl<Author>(list, PageRequest.of(currentPage, pageSize), findAllAuthors().size());
+		return authorRepository.findAll(pageable);
 
 	}
 

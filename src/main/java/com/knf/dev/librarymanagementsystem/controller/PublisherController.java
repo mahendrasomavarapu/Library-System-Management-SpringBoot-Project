@@ -61,7 +61,7 @@ public class PublisherController {
 	public String updatePublisher(@PathVariable("id") Long id, Publisher publisher, BindingResult result, Model model) {
 		if (result.hasErrors()) {
 			publisher.setId(id);
-			return "update-publishers";
+			return "update-publisher";
 		}
 
 		publisherService.updatePublisher(publisher);

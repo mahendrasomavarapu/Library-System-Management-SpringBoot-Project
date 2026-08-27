@@ -47,12 +47,14 @@ public class FileServiceImpl implements FileService {
 	@Override
 	public void exportCSV(String fileName, HttpServletResponse response)
 			throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException, IOException {
-		var item = Item.getItemByValue(fileName);
+		var item = Item.getItemByValue(fileName).orElseThrow(
+				() -> new com.knf.dev.librarymanagementsystem.exception.NotFoundException(
+						"Unknown export: " + fileName));
 		response.setContentType("text/csv");
 		response.setHeader(HttpHeaders.CONTENT_DISPOSITION,
-				"attachment; filename=\"" + item.get().getFileName() + "\"");
+				"attachment; filename=\"" + item.getFileName() + "\"");
 
-		switch (item.get()) {
+		switch (item) {
 		case BOOK:
 			StatefulBeanToCsv<BookRecord> writer1 = getWriter(response.getWriter());
 			writer1.write(Mapper.bookModelToVo(bookService.findAllBooks()));

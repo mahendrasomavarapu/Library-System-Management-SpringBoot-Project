@@ -1,132 +1,44 @@
-# Java, Spring Boot Mini Project - Library Management System
- Admin Login User Id: ```admin``` & Password: ```admin```
+# Library Management System (Spring Boot)
 
-# Library Management System
+Admin login: **admin** / **admin**
 
-This is a Library Management System built using Spring Boot that follows the MVC (Model-View-Controller) architecture. The system allows administrators to manage library resources and users to search for and borrow books. This project also includes user authentication and authorization mechanisms.
+Educational library desk: books, authors, publishers, and categories with CSV export. This fork fixes local-run bugs and improves pagination, search, and error handling.
 
-## Table of Contents
+## Run locally
 
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [Contributing](#contributing)
-- [Contact](#contact)
+Prerequisites: **Java 17** and **Maven 3.6+**.
 
-## Features
+```bash
+cd Library-System-Management-SpringBoot-Project
+mvn spring-boot:run
+```
 
-- User authentication and authorization (Admin and User roles).
-- Add, edit, delete, and view books.
-- Search books by title, author, or category.
-- Borrow and return books.
-- Manage user accounts.
-- Responsive user interface.
+Open [http://localhost:9080](http://localhost:9080) and sign in.
 
-## Technologies Used
+The app uses an **in-memory H2** database (no MySQL). H2 console: [http://localhost:9080/h2-console](http://localhost:9080/h2-console)  
+JDBC URL: `jdbc:h2:mem:librarydb` · user `sa` · empty password.
 
-- **Backend**: Spring Boot, Spring MVC, Spring Security, Hibernate
-- **Frontend**: JSP, HTML, CSS, JavaScript
-- **Database**: H2 
-- **Build Tool**: Maven
+```bash
+mvn test
+```
 
-## Architecture
+## What was fixed (branch `mahendra`)
 
-This project follows the MVC (Model-View-Controller) architecture:
+- H2 reserved table name `user` → `users` (login/startup no longer fails on H2)
+- Seed data only if admin is missing; category typo cleaned up
+- Missing detail templates (`list-author`, `list-category`, `list-publisher`)
+- Publisher update returned a non-existent view (`update-publishers`)
+- Book search used `@Param` instead of `@RequestParam`
+- Book detail page indexed `Set` as a list (`categories[0]`)
+- CSV export NPE when the file name did not match an enum
+- Pagination loaded every row into memory
+- Tests lived in the wrong package so the Spring context never loaded
+- Footer fragment name missing; login layout used Bootstrap 3 offset classes
+- Global error page instead of a blank 500 with whitelabel disabled
+- Navbar search, H2 console, and a clearer README
 
-- **Model**: Represents the data and the business logic. It includes entities and services.
-- **View**: User interface layer using JSP, HTML, CSS, and JavaScript.
-- **Controller**: Handles the requests and responses, connecting the model and the view.
+## Stack
 
-## Installation
+Spring Boot 2.6.4, Spring MVC, Spring Security, Thymeleaf, JPA/Hibernate, H2, Maven.
 
-### Prerequisites
-
-- Java 11 or higher
-- Maven 3.6 or higher
-- MySQL 8.0 or higher
-
-### Steps
-
-1. **Clone the repository**:
-
-    ```bash
-    git clone https://github.com/yourusername/library-management-system.git
-    cd library-management-system
-    ```
-
-2. **Configure the database**:
-
-    - Open `src/main/resources/application.properties`.
-    - Set your MySQL database configuration:
-
-    ```properties
-    spring.datasource.url=jdbc:mysql://localhost:3306/library_db
-    spring.datasource.username=yourusername
-    spring.datasource.password=yourpassword
-    spring.jpa.hibernate.ddl-auto=update
-    ```
-
-3. **Build the project**:
-
-    ```bash
-    mvn clean install
-    ```
-
-4. **Run the application**:
-
-    ```bash
-    mvn spring-boot:run
-    ```
-
-5. **Access the application**:
-
-    - Open your browser and go to `http://localhost:9080`.
-
-## Usage
-
-1. **Login**:
-    - Admin can login to manage books and users.
-    - Users can login to search for and borrow books.
-
-2. **Admin**:
-    - Manage books (add, edit, delete).
-    - Manage user accounts.
-
-3. **User**:
-    - Search for books by title, author, or category.
-    - Borrow and return books.
-
-## Screenshots
-
-### Login Page
-![login page](https://github.com/user-attachments/assets/bd27f5e9-5977-48be-bc1e-e5e4b3121641)
-
-### Add Book
-![add book](https://github.com/user-attachments/assets/b396f87e-3d49-495b-afea-70304c31bb78)
-
-### Books List
-![add book](https://github.com/user-attachments/assets/8fe97f7c-ca15-4886-978b-f62f9baf830f)
-
-### Auth List
-
-![auth page](https://github.com/user-attachments/assets/aa10387c-c883-477f-99ae-13d77df5a9a4)
-
-### Add Auth
-
-![add auth](https://github.com/user-attachments/assets/b64a49a9-7482-4979-b7d5-2212d32748c0)
-
-
-## Contributing!
-
-
-Contributions are welcome! Please fork the repository and create a pull request.
-
-
-## Contact
-
-For any inquiries, please contact [Abhishek G](mailto:abhishekabu0155@gmail.com).
-
-
+Not investment or production-grade library software — a learning sample.

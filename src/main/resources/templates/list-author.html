@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Author</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.1/css/all.css">
+</head>
+<body>
+	<div th:insert="comman/header :: header"></div>
+	<div class="container my-5">
+		<h2 th:text="${author.name}">Author</h2>
+		<p th:text="${author.description}"></p>
+		<a class="btn btn-dark" th:href="@{/authors}">Back</a>
+	</div>
+	<div th:insert="comman/footer :: footer"></div>
+</body>
+</html>

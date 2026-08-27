@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.repository.query.Param;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -55,8 +55,8 @@ public class BookController {
 		return "list-books";
 	}
 
-	@RequestMapping("/searchBook")
-	public String searchBook(@Param("keyword") String keyword, Model model) {
+	@GetMapping("/searchBook")
+	public String searchBook(@RequestParam(value = "keyword", required = false) String keyword, Model model) {
 
 		model.addAttribute("books", bookService.searchBooks(keyword));
 		model.addAttribute("keyword", keyword);
@@ -79,7 +79,7 @@ public class BookController {
 		return "add-book";
 	}
 
-	@RequestMapping("/add-book")
+	@PostMapping("/add-book")
 	public String createBook(Book book, BindingResult result, Model model) {
 		if (result.hasErrors()) {
 			return "add-book";
@@ -97,7 +97,7 @@ public class BookController {
 		return "update-book";
 	}
 
-	@RequestMapping("/update-book/{id}")
+	@PostMapping("/update-book/{id}")
 	public String updateBook(@PathVariable("id") Long id, Book book, BindingResult result, Model model) {
 		if (result.hasErrors()) {
 			book.setId(id);
